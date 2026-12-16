@@ -1,0 +1,46 @@
+{
+  "name": "@hao0311/dsh-toolbox",
+  "version": "0.5.13",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.css",
+    "install.ps1",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "cordis.patch.yml"
+  ],
+  "description": "Toolbox panel for the DeepSeek Harness Web GUI: a right-side drawer (full screen on phones) with connection information, one-click diagnostics, a speed test, a quality monitor, history and auto patrol.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "toolbox",
+    "diagnostics",
+    "speed-test",
+    "ui"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Haoming0311/dsh-toolbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Haoming0311/dsh-toolbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Haoming0311/dsh-toolbox/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

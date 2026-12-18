@@ -140,7 +140,8 @@ async function wlanInfo() {
 }
 
 /** 公网出口（3 秒超时，10 分钟缓存；失败返回 null，不影响其它字段）。
- *  国内环境 api.ipify.org 经常直接空响应，所以主用 myip.ipip.net（还能带运营商/归属地）。 */
+ *  国内环境 api.ipify.org 经常直接空响应，所以主用 myip.ipip.net（还能带运营商/归属地）；
+ *  备用走 HTTPS 的 ipwho.is（不再使用明文 HTTP 的 ip-api.com）。 */
 async function wanInfo() {
   if (Date.now() - wanCache.at < 600000) return wanCache.value;
   const timeout = (ms) => {
@@ -164,9 +165,14 @@ async function wanInfo() {
   if (value === null) {
     const t = timeout(2500);
     try {
-      const res = await fetch('http://ip-api.com/json/?fields=query,isp,country', { signal: t.signal, cache: 'no-store' });
+      const res = await fetch('https://ipwho.is/', { signal: t.signal, cache: 'no-store' });
       const body = await res.json();
-      if (body && body.query) value = { publicIp: String(body.query), isp: [body.country, body.isp].filter(Boolean).join(' ') };
+      if (body && body.success !== false && body.ip) {
+        value = {
+          publicIp: String(body.ip),
+          isp: [body.country, body.region, body.connection?.isp || body.isp].filter(Boolean).join(' '),
+        };
+      }
     } catch { /* 忽略 */ } finally { t.done(); }
   }
   wanCache = { at: Date.now(), value };

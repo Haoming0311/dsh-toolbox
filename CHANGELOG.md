@@ -1,5 +1,9 @@
 # 更新记录
 
+## 0.5.14 (2026-12-17)
+
+- 按 dshopen.org 收录审核建议，公网出口查询的备用地址由明文 `http://ip-api.com` 改为 HTTPS 的 `https://ipwho.is/`；主用 `https://myip.ipip.net` 不变，失败仍返回 null 不影响其它字段。
+
 ## 0.5.13 (2026-12-17)
 
 - 仓库迁移到新 GitHub：`https://github.com/Haoming0311/dsh-toolbox`；README 中的徽章、安装地址同步更新。

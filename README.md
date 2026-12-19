@@ -75,12 +75,12 @@ dsh plugin --profile web add github:Haoming0311/dsh-toolbox
 并在 `cordis.patch.yml` 的标记块里加入 `insert:` 条目（幂等，重复跑不会重复写）。
 
 ```powershell
-powershell -NoProfile -File D:\Workspaces\DSH\plugins\dsh-toolbox\install.ps1
+powershell -NoProfile -File .\install.ps1
 ```
 
 - **只改 `client.js` / `client.css`**：跑 install.ps1 后浏览器刷新即可，**不用重启 DSH**。
 - **改了 `index.js`**：需要重启 DSH（插件只在启动时装载）：
-  `powershell -NoProfile -File D:\Workspaces\DSH\tools\dsh\dsh-restart.ps1`
+  用你平时的方式重启 `dsh web`
 
 > 注意：用 PowerShell 5.1 读写本目录的中文文件时别用 `Get-Content`/`Set-Content` 改内容
 > （默认按 ANSI 读会把 UTF-8 中文写坏）；改文件用编辑器或 Node 脚本。
@@ -108,6 +108,10 @@ window.DSHToolbox.register({
   `.cdp-verify/cdp-toolbox-func.js`（点按钮、跑体检/测速/监控、验证后台继续）。
 
 ---
+
+## 反馈与 Star
+
+连接信息、测速或体检结果不对，欢迎到 [Issues](https://github.com/Haoming0311/dsh-toolbox/issues) 附上报错和环境信息；如果它省下了你排查网络的时间，点个 [⭐ Star](https://github.com/Haoming0311/dsh-toolbox) 让更多人看到它。
 
 # English
 
@@ -170,7 +174,7 @@ dsh plugin --profile web add github:Haoming0311/dsh-toolbox
 For development, this directory ships a sync script that copies it into `~/.dsh/profiles/web/node_modules/dsh-toolbox/` and adds an `insert:` entry inside a marker block of `cordis.patch.yml` (idempotent):
 
 ```powershell
-powershell -NoProfile -File D:\Workspaces\DSH\plugins\dsh-toolbox\install.ps1
+powershell -NoProfile -File .\install.ps1
 ```
 
 - **Only `client.js` / `client.css` changed**: run install.ps1 and reload the page — no DSH restart.

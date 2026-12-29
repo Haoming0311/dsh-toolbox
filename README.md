@@ -121,6 +121,15 @@ A toolbox inside the DSH Web GUI: one more row in the left navigation (inside th
 
 On desktop the main page **makes room**: the drawer takes width, the chat content shifts left instead of being covered. In narrow windows (content under ~640 px after shifting) the left navigation also collapses into an icon rail, and restores when the panel closes. The drawer width adapts between 424 px and 340 px.
 
+## Catalog permission scan explained
+
+Catalog scan flags "shell commands / write files / read files / network access": `index.js` runs local read-only diagnostics via `execFile` (no shell) and reads/writes local log and freeze state; `client.js` fetches same-origin `/api/toolbox/*`; the speed test optionally queries public IP endpoints `myip.ipip.net` / `ipwho.is`.
+
+## 目录权限扫描说明
+
+目录静态扫描标出「Shell 命令 / 写文件 / 读文件 / 网络访问」：`index.js` 通过 `execFile` 跑本机只读诊断命令（不经 shell）、读取/写入本机日志与冻结状态；`client.js` 只 `fetch` 同源 `/api/toolbox/*`，测速功能会请求公开 IP 查询接口 `myip.ipip.net` / `ipwho.is`。
+
+
 ## The friction this removes
 
 - When the model says "the network is slow", you cannot tell whether it is the model, a proxy, or your Wi-Fi — so you guess.

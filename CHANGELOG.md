@@ -1,5 +1,11 @@
 # 更新记录
 
+
+## 0.5.15 (2026-12-29)
+
+- 补齐插件目录展示资产：`assets/icon.png`、`screenshots.json`、`screenshots/01-dsh-toolbox.png`，并提供版本名与稳定名发布 tarball 供 dsh-market 更新检查。
+- README 增补目录权限扫描说明。
+
 ## 0.5.14 (2026-12-17)
 
 - 按 dshopen.org 收录审核建议，公网出口查询的备用地址由明文 `http://ip-api.com` 改为 HTTPS 的 `https://ipwho.is/`；主用 `https://myip.ipip.net` 不变，失败仍返回 null 不影响其它字段。
